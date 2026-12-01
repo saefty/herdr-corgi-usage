@@ -41,7 +41,7 @@ export default class Usage extends View {
 
   // usage.range:7d, usage.group:project, usage.grain:month, usage.section:year, usage.refresh, usage.categorize.
   async command(c, cx) {
-    const [name, arg] = c.split(":");
+    const i = c.indexOf(":"), name = i < 0 ? c : c.slice(0, i), arg = i < 0 ? "" : c.slice(i + 1);
     if (name === "range" && D.RANGES.some(([k]) => k === arg)) this.set("range", arg);
     else if (name === "group" && D.GROUPS.some(([k]) => k === arg)) this.set("group", arg);
     else if (name === "grain" && D.GRAINS.some(([k]) => k === arg)) this.set("grain", arg);
@@ -82,7 +82,7 @@ export default class Usage extends View {
     const age = this.report ? Date.now() - new Date(this.report.generated_at).getTime() : Infinity;
     if (age > STALE_MS || (this.dirsKey !== undefined && dirs !== this.dirsKey) || (this.dirsKey === undefined && !this.ran)) {
       this.ran = true;
-      cx.spawn(async (cx) => this.refresh(cx));
+      cx.timer.after(0, (cx) => { this.refresh(cx); });  // not from render itself: refresh notifies
     }
   }
 
