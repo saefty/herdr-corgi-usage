@@ -30,7 +30,6 @@ accounts, clients) it shows the context you are in.
 
 ## Features
 
-A tour, top to bottom.
 
 ![The last 30 days in one context: total, split, bars by project, projects with sparklines](docs/screenshots/overview.webp)
 
