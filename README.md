@@ -30,7 +30,6 @@ accounts, clients) it shows the context you are in.
 
 ## Features
 
-
 ![The last 30 days in one context: total, split, bars by project, projects with sparklines](docs/screenshots/overview.webp)
 
 - **The headline:** "Blue used 283M tokens in the last 30 days ($290 at API list prices), 49% of it on
