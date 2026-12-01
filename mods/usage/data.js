@@ -25,7 +25,7 @@ export const monthLabel = (m) => `${MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice
 export const fmtTokens = (n) => n >= 1e9 ? `${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M`
   : n >= 1e3 ? `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1)}K` : String(Math.round(n));
 // Dollars only when ccusage priced them; "–" otherwise, never an error.
-export const usd = (n) => n == null ? "–" : n >= 100 ? `$${Math.round(n).toLocaleString("en-US")}` : `$${n.toFixed(2)}`;
+export const usd = (n) => n == null ? "–" : n >= 100 ? `$${String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ",")}` : `$${n.toFixed(2)}`;
 export const pct = (part, whole) => whole ? `${Math.round(100 * part / whole)}%` : "0%";
 export const projectName = (key) => (key ?? "(no project)").replace(/^(local|dir):/, "");
 const plus = (a, b) => a == null ? b : b == null ? a : a + b;
